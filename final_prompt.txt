@@ -1,0 +1,68 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/werkzeug
+- Local repo: /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo  (read & edit files here)
+- Docker container: bugbash-38d0898c  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Content-Type charset casing changed after recent upgrade
+
+Hi, I just upgraded werkzeug to the latest version and noticed that the charset in Content-Type response headers has changed from lowercase to uppercase. Previously my responses would come back with headers like:
+
+```
+Content-Type: text/plain; charset=utf-8
+Content-Type: text/html; charset=utf-8
+```
+
+But now they look like:
+
+```
+Content-Type: text/plain; charset=UTF-8
+Content-Type: text/html; charset=UTF-8
+```
+
+This is breaking things for us downstream. We have a reverse proxy setup (nginx) with some rules that match on exact Content-Type header values, and our monitoring dashboards use string matching to track content types being served. Everything started showing up as "unknown" after the upgrade because the casing changed.
+
+Our deployment serves static files through werkzeug's middleware and also has a few API endpoints returning JSON. Both seem affected — every response that includes a charset in the Content-Type header now uses uppercase.
+
+I know technically charset names are supposed to be case-insensitive per the HTTP spec, but changing the casing in a minor release feels like it could break a lot of people's setups. We've been relying on the lowercase form for years.
+
+I tried rolling back to the previous version and the issue goes away, so it's definitely something that changed recently. Not sure if this is intentional or a side effect of some other change — maybe something related to how character encoding is handled internally? Could it be a dependency update?
+
+Environment:
+- Python 3.12
+- werkzeug latest from pip
+- Ubuntu 22.04
+- nginx 1.24 as reverse proxy
+
+Would appreciate if this could be looked into. Happy to provide more details if needed.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-38d0898c bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-38d0898c bash -c "cd /repo && python3 -m pytest tests/middleware/test_shared_data.py::test_shared_data_middleware tests/test_debug.py::TestDebugHelpers::test_debug_help tests/test_exceptions.py::test_response_header_content_type_should_contain_charset tests/test_test.py::test_content_type tests/test_wrappers.py::TestSetCookie::test_httponly tests/test_wrappers.py::TestSetCookie::test_samesite tests/test_wrappers.py::TestSetCookie::test_secure tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly tests/test_wrappers.py::test_base_response tests/test_wrappers.py::test_common_response_descriptors -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-38d0898c bash -c "cd /repo && python3 -m pytest tests/middleware/test_shared_data.py::test_shared_data_middleware tests/test_debug.py::TestDebugHelpers::test_debug_help tests/test_exceptions.py::test_response_header_content_type_should_contain_charset tests/test_test.py::test_content_type tests/test_wrappers.py::TestSetCookie::test_httponly tests/test_wrappers.py::TestSetCookie::test_samesite tests/test_wrappers.py::TestSetCookie::test_secure tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly tests/test_wrappers.py::test_base_response tests/test_wrappers.py::test_common_response_descriptors -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

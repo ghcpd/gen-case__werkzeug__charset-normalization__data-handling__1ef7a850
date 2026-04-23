@@ -160,51 +160,11 @@ _charset_mimetypes = {
     "application/xml-external-parsed-entity",
 }
 
-# Mapping of lowercase charset aliases to IANA preferred names.
-# https://www.iana.org/assignments/character-sets/character-sets.xhtml
-_iana_charset_names: dict[str, str] = {
-    "utf-8": "UTF-8",
-    "utf-16": "UTF-16",
-    "utf-16be": "UTF-16BE",
-    "utf-16le": "UTF-16LE",
-    "utf-32": "UTF-32",
-    "utf-32be": "UTF-32BE",
-    "utf-32le": "UTF-32LE",
-    "ascii": "US-ASCII",
-    "us-ascii": "US-ASCII",
-    "iso-8859-1": "ISO-8859-1",
-    "latin-1": "ISO-8859-1",
-    "iso-8859-2": "ISO-8859-2",
-    "iso-8859-15": "ISO-8859-15",
-    "windows-1252": "windows-1252",
-    "shift_jis": "Shift_JIS",
-    "euc-jp": "EUC-JP",
-    "euc-kr": "EUC-KR",
-    "gb2312": "GB2312",
-    "gbk": "GBK",
-    "big5": "Big5",
-    "koi8-r": "KOI8-R",
-}
-
-
-def _normalize_charset(charset: str) -> str:
-    """Normalize a charset name to its IANA preferred form.
-
-    Charsets in HTTP ``Content-Type`` headers should use the preferred
-    name from the IANA registry.  For example ``utf-8`` becomes
-    ``UTF-8``.  Unknown charsets are returned unchanged.
-    """
-    return _iana_charset_names.get(charset.lower(), charset)
-
-
 def get_content_type(mimetype: str, charset: str) -> str:
     """Returns the full content type string with charset for a mimetype.
 
     If the mimetype represents text, the charset parameter will be
     appended, otherwise the mimetype is returned unchanged.
-
-    The charset name is normalised to its IANA preferred form so that
-    headers use consistent casing (e.g. ``UTF-8`` rather than ``utf-8``).
 
     :param mimetype: The mimetype to be used as content type.
     :param charset: The charset to be appended for text mimetypes.
@@ -221,7 +181,7 @@ def get_content_type(mimetype: str, charset: str) -> str:
         or mimetype.endswith("+xml")
         or mimetype.endswith("+json")
     ):
-        mimetype += f"; charset={_normalize_charset(charset)}"
+        mimetype += f"; charset={charset}"
 
     return mimetype
 

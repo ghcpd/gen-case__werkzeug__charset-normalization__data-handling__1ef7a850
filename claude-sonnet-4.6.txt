@@ -1,0 +1,683 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `3a59c6a3-0796-4526-8ddb-5472dfe994aa`  
+> - **Started:** 4/23/2026, 2:01:15 AM  
+> - **Duration:** 53s  
+> - **Exported:** 4/23/2026, 2:02:09 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_13de49b1.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_13de49b1.txt.**
+
+/tmp/prompt_13de49b1.txt
+
+<details>
+<summary>69 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/werkzeug
+7. - Local repo: /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo  (read & edit files here)
+8. - Docker container: bugbash-38d0898c  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Content-Type charset casing changed after recent upgrade
+12. 
+13. Hi, I just upgraded werkzeug to the latest version and noticed that the charset in Content-Type response headers has changed from lowercase to uppercase. Previously my responses would come back with headers like:
+14. 
+15. ```
+16. Content-Type: text/plain; charset=utf-8
+17. Content-Type: text/html; charset=utf-8
+18. ```
+19. 
+20. But now they look like:
+21. 
+22. ```
+23. Content-Type: text/plain; charset=UTF-8
+24. Content-Type: text/html; charset=UTF-8
+25. ```
+26. 
+27. This is breaking things for us downstream. We have a reverse proxy setup (nginx) with some rules that match on exact Content-Type header values, and our monitoring dashboards use string matching to track content types being served. Everything started showing up as "unknown" after the upgrade because the casing changed.
+28. 
+29. Our deployment serves static files through werkzeug's middleware and also has a few API endpoints returning JSON. Both seem affected — every response that includes a charset in the Content-Type header now uses uppercase.
+30. 
+31. I know technically charset names are supposed to be case-insensitive per the HTTP spec, but changing the casing in a minor release feels like it could break a lot of people's setups. We've been relying on the lowercase form for years.
+32. 
+33. I tried rolling back to the previous version and the issue goes away, so it's definitely something that changed recently. Not sure if this is intentional or a side effect of some other change — maybe something related to how character encoding is handled internally? Could it be a dependency update?
+34. 
+35. Environment:
+36. - Python 3.12
+37. - werkzeug latest from pip
+38. - Ubuntu 22.04
+39. - nginx 1.24 as reverse proxy
+40. 
+41. Would appreciate if this could be looked into. Happy to provide more details if needed.
+42. 
+43. ## Setup (if needed)
+44. ```bash
+45. docker exec bugbash-38d0898c bash -c "cd /repo && pip install -e '.[dev]'"
+46. ```
+47. 
+48. ## Testing
+49. Files are bind-mounted — edits in /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo are immediately visible
+50. in the container. No sync step is needed.
+51. ```bash
+52. docker exec bugbash-38d0898c bash -c "cd /repo && python3 -m pytest tests/middleware/test_shared_data.py::test_shared_data_middleware tests/test_debug.py::TestDebugHelpers::test_debug_help tests/test_exceptions.py::test_response_header_content_type_should_contain_charset tests/test_test.py::test_content_type tests/test_wrappers.py::TestSetCookie::test_httponly tests/test_wrappers.py::TestSetCookie::test_samesite tests/test_wrappers.py::TestSetCookie::test_secure tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly tests/test_wrappers.py::test_base_response tests/test_wrappers.py::test_common_response_descriptors -xvs"
+53. ```
+54. 
+55. ## Workflow
+56. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo.
+57.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+58. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+59. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo.
+60. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+61.    docker exec bugbash-38d0898c bash -c "cd /repo && python3 -m pytest tests/middleware/test_shared_data.py::test_shared_data_middleware tests/test_debug.py::TestDebugHelpers::test_debug_help tests/test_exceptions.py::test_response_header_content_type_should_contain_charset tests/test_test.py::test_content_type tests/test_wrappers.py::TestSetCookie::test_httponly tests/test_wrappers.py::TestSetCookie::test_samesite tests/test_wrappers.py::TestSetCookie::test_secure tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly tests/test_wrappers.py::test_base_response tests/test_wrappers.py::test_common_response_descriptors -xvs"
+62. 5. **Iterate** until all tests pass.
+63. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo && git diff` to output the final patch.
+64. 
+65. IMPORTANT:
+66. - Only modify files necessary to fix the bug.
+67. - Do NOT refactor or change unrelated code.
+68. - Ensure ALL existing tests still pass.
+69.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src**
+
+"charset" (/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src)
+
+<details>
+<summary>6 matches</summary>
+
+```
+Output too large to read at once (21.2 KB). Saved to: /tmp/copilot-tool-output-1776909686116-2ts6cg.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:285:        dump_options_header("text/html", {"charset": "UTF-8"})
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:286:        'text/html; charset=UTF-8'
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/htt
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio**
+
+"charset" (/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio)
+
+<details>
+<summary>18 matches</summary>
+
+```
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/http.py:134:        Passing bytes, and the ``charset`` and ``errors`` parameters, were removed.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:58:        The ``charset``, ``url_charset``, and ``encoding_errors`` attributes
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:342:        charset, type etc.) and always lowercase.  For example if the content
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:343:        type is ``text/HTML; charset=utf-8`` the mimetype would be
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:352:        type is ``text/html; charset=utf-8`` the params would be
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:353:        ``{'charset': 'utf-8'}``.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:385:    def accept_charsets(self) -> Accept:
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:386:        """Text encodings (charsets) the client accepts, from the
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:387:        ``Accept-Charset`` header.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:395:        from ..datastructures.accept import _CharsetAccept
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:398:            "The 'accept_charsets' attribute is deprecated and will be removed"
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:404:        return _CharsetAccept.from_header(self.headers.get("Accept-Charset"))
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/response.py:75:    :param mimetype: The mime type (content type without charset or
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/response.py:77:        ``text/`` (or matches some other special cases), the charset
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/response.py:83:        The ``charset`` attribute was removed.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/response.py:295:        """The mimetype (content type without charset etc.)"""
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/response.py:310:        content type is ``text/html; charset=utf-8`` the params would be
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/response.py:311:        ``{'charset': 'utf-8'}``.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug**
+
+"\.upper\(\)|\.encode\(|charset.*utf|utf.*charset" in *.py (/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug)
+
+<details>
+<summary>65 matches</summary>
+
+```
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:285:        dump_options_header("text/html", {"charset": "UTF-8"})
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:286:        'text/html; charset=UTF-8'
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:556:        parse_options_header("text/html; charset=UTF-8")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:557:        ('text/html', {'charset': 'UTF-8'})
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:570:    strictly as the RFC. Only ASCII, UTF-8, and ISO-8859-1 charsets are accepted,
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:580:    documents must declare ``<meta charset=UTF-8>``, otherwise browsers may replace with
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:591:        Only ASCII, UTF-8, and ISO-8859-1 are accepted for charset values.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:1302:        cookie = cookie.encode("latin1").decode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:1399:        domain = domain.partition(":")[0].lstrip(".").encode("idna").decode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:1424:            lambda m: _cookie_slash_map[m.group()], value.encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/http.py:1430:    buf = [f"{key.encode().decode('latin1')}={value}"]
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py:195:    ``UTF-8``.  Unknown charsets are returned unchanged.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py:254:    filename = filename.encode("ascii", "ignore").decode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py:269:        and filename.split(".")[0].upper() in _windows_device_files
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py:508:            download_name.encode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py:511:            simple = simple.encode("ascii", "ignore").decode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py:569:        check = adler32(path.encode()) & 0xFFFFFFFF
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/security.py:38:    salt_bytes = salt.encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/security.py:39:    password_bytes = password.encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/security.py:192:                    p.partition(".")[0].strip().upper() in _windows_device_files
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/test.py:102:    encoder = MultipartEncoder(boundary.encode())
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/test.py:137:            write_binary(encoder.send_event(Data(data=value.encode(), more_data=False)))
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/test.py:363:                data = data.encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/test.py:485:        content type is ``text/html; charset=utf-8`` the params would be
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/test.py:486:        ``{'charset': 'utf-8'}``.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/test.py:695:            form_encoded = _urlencode(self.form).encode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/test.py:747:            combined_headers[f"HTTP_{key.upper().replace('-', '_')}"].append(value)
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/_internal.py:30:    return s.encode("latin1").decode(errors="replace")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/_internal.py:34:    return s.encode().decode("latin1")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/middleware/http_proxy.py:108:        host = target.hostname.encode("idna").decode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/multipart.py:310:            data += b'Content-Disposition: form-data; name="%s"' % event.name.encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/multipart.py:312:                data += b'; filename="%s"' % event.filename.encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/multipart.py:316:                    data += f"{name}: {value}\r\n".encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/http.py:157:                _cookie_unslash_replace, cv[1:-1].encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/utils.py:69:            ref = ref.partition(":")[0].encode("idna").decode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/middleware/shared_data.py:94:        mimetype, the ``utf-8`` charset is added to it.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:124:        self.method = method.upper()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:343:        type is ``text/HTML; charset=utf-8`` the mimetype would be
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:352:        type is ``text/html; charset=utf-8`` the params would be
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/request.py:353:        ``{'charset': 'utf-8'}``.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/response.py:310:        content type is ``text/html; charset=utf-8`` the params would be
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/response.py:311:        ``{'charset': 'utf-8'}``.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/serving.py:216:            key = key.upper().replace("-", "_")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/serving.py:304:                    self.wfile.write(hex(len(data))[2:].encode())
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/formparser.py:240:        boundary = options.get("boundary", "").encode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/formparser.py:324:            if ct_charset in {"ascii", "us-ascii", "utf-8", "iso-8859-1"}:
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/urls.py:146:        netloc = parts.hostname.encode("idna").decode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/urls.py:177:        data = domain.encode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/wsgi.py:64:                parts["query_string"] = environ.get("QUERY_STRING", "").encode("latin1")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/wsgi.py:221:    path: bytes = environ.get("PATH_INFO", "").encode("latin1")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/routing/rules.py:494:            methods = {x.upper() for x in methods}
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/datastructures/headers.py:633:        key = key.upper().replace("-", "_")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/wrappers/request.py:126:            query_string=environ.get("QUERY_STRING", "").encode("latin1"),
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/datastructures/file_storage.py:70:        type is ``text/HTML; charset=utf-8`` the mimetype would be
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/datastructures/file_storage.py:81:        type is ``text/html; charset=utf-8`` the params would be
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/datastructures/file_storage.py:82:        ``{'charset': 'utf-8'}``.
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/routing/map.py:256:            server_name = server_name.encode("idna").decode("ascii")
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/routing/map.py:631:        method = (method or self.default_method).upper()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/wrappers/response.py:34:            yield item.encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/wrappers/response.py:297:            value = value.encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/datastructures/accept.py:28:    >>> a = CharsetAccept([('ISO-8859-1', 1), ('utf-8', 0.7)])
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/datastructures/auth.py:127:                f"{self.username}:{self.password}".encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/debug/__init__.py:46:    return hashlib.sha1(f"{pin} added salt".encode("utf-8", "replace")).hexdigest()[:12]
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/debug/__init__.py:114:                        return guid.encode()
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/debug/__init__.py:196:            bit = bit.encode()
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/response.py.**
+
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/sansio/response.py (lines 280-360)
+
+<details>
+<summary>81 lines</summary>
+
+```
+280.     def is_json(self) -> bool:
+281.         """Check if the mimetype indicates JSON data, either
+282.         :mimetype:`application/json` or :mimetype:`application/*+json`.
+283.         """
+284.         mt = self.mimetype
+285.         return mt is not None and (
+286.             mt == "application/json"
+287.             or mt.startswith("application/")
+288.             and mt.endswith("+json")
+289.         )
+290. 
+291.     # Common Descriptors
+292. 
+293.     @property
+294.     def mimetype(self) -> str | None:
+295.         """The mimetype (content type without charset etc.)"""
+296.         ct = self.headers.get("Content-Type")
+297. 
+298.         if ct:
+299.             return ct.split(";")[0].strip()
+300.         else:
+301.             return None
+302. 
+303.     @mimetype.setter
+304.     def mimetype(self, value: str) -> None:
+305.         self.headers["Content-Type"] = get_content_type(value, "utf-8")
+306. 
+307.     @property
+308.     def mimetype_params(self) -> dict[str, str]:
+309.         """The mimetype parameters as dict. For example if the
+310.         content type is ``text/html; charset=utf-8`` the params would be
+311.         ``{'charset': 'utf-8'}``.
+312. 
+313.         .. versionadded:: 0.5
+314.         """
+315. 
+316.         def on_update(d: CallbackDict[str, str]) -> None:
+317.             self.headers["Content-Type"] = dump_options_header(self.mimetype, d)
+318. 
+319.         d = parse_options_header(self.headers.get("Content-Type", ""))[1]
+320.         return CallbackDict(d, on_update)
+321. 
+322.     location = header_property[str](
+323.         "Location",
+324.         doc="""The Location response-header field is used to redirect
+325.         the recipient to a location other than the Request-URI for
+326.         completion of the request or identification of a new
+327.         resource.""",
+328.     )
+329.     age = header_property(
+330.         "Age",
+331.         None,
+332.         parse_age,
+333.         dump_age,  # type: ignore
+334.         doc="""The Age response-header field conveys the sender's
+335.         estimate of the amount of time since the response (or its
+336.         revalidation) was generated at the origin server.
+337. 
+338.         Age values are non-negative decimal integers, representing time
+339.         in seconds.""",
+340.     )
+341.     content_type = header_property[str](
+342.         "Content-Type",
+343.         doc="""The Content-Type entity-header field indicates the media
+344.         type of the entity-body sent to the recipient or, in the case of
+345.         the HEAD method, the media type that would have been sent had
+346.         the request been a GET.""",
+347.     )
+348.     content_length = header_property(
+349.         "Content-Length",
+350.         None,
+351.         int,
+352.         str,
+353.         doc="""The Content-Length entity-header field indicates the size
+354.         of the entity-body, in decimal number of OCTETs, sent to the
+355.         recipient or, in the case of the HEAD method, the size of the
+356.         entity-body that would have been sent had the request been a
+357.         GET.""",
+358.     )
+359.     content_location = header_property[str](
+360.         "Content-Location",
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py.**
+
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py (lines 180-220)
+
+<details>
+<summary>41 lines</summary>
+
+```
+180.     "shift_jis": "Shift_JIS",
+181.     "euc-jp": "EUC-JP",
+182.     "euc-kr": "EUC-KR",
+183.     "gb2312": "GB2312",
+184.     "gbk": "GBK",
+185.     "big5": "Big5",
+186.     "koi8-r": "KOI8-R",
+187. }
+188. 
+189. 
+190. def _normalize_charset(charset: str) -> str:
+191.     """Normalize a charset name to its IANA preferred form.
+192. 
+193.     Charsets in HTTP ``Content-Type`` headers should use the preferred
+194.     name from the IANA registry.  For example ``utf-8`` becomes
+195.     ``UTF-8``.  Unknown charsets are returned unchanged.
+196.     """
+197.     return _iana_charset_names.get(charset.lower(), charset)
+198. 
+199. 
+200. def get_content_type(mimetype: str, charset: str) -> str:
+201.     """Returns the full content type string with charset for a mimetype.
+202. 
+203.     If the mimetype represents text, the charset parameter will be
+204.     appended, otherwise the mimetype is returned unchanged.
+205. 
+206.     The charset name is normalised to its IANA preferred form so that
+207.     headers use consistent casing (e.g. ``UTF-8`` rather than ``utf-8``).
+208. 
+209.     :param mimetype: The mimetype to be used as content type.
+210.     :param charset: The charset to be appended for text mimetypes.
+211.     :return: The content type.
+212. 
+213.     .. versionchanged:: 0.15
+214.         Any type that ends with ``+xml`` gets a charset, not just those
+215.         that start with ``application/``. Known text types such as
+216.         ``application/javascript`` are also given charsets.
+217.     """
+218.     if (
+219.         mimetype.startswith("text/")
+220.         or mimetype in _charset_mimetypes
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py.**
+
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py (lines 160-235)
+
+<details>
+<summary>76 lines</summary>
+
+```
+160.     "application/xml-external-parsed-entity",
+161. }
+162. 
+163. # Mapping of lowercase charset aliases to IANA preferred names.
+164. # https://www.iana.org/assignments/character-sets/character-sets.xhtml
+165. _iana_charset_names: dict[str, str] = {
+166.     "utf-8": "UTF-8",
+167.     "utf-16": "UTF-16",
+168.     "utf-16be": "UTF-16BE",
+169.     "utf-16le": "UTF-16LE",
+170.     "utf-32": "UTF-32",
+171.     "utf-32be": "UTF-32BE",
+172.     "utf-32le": "UTF-32LE",
+173.     "ascii": "US-ASCII",
+174.     "us-ascii": "US-ASCII",
+175.     "iso-8859-1": "ISO-8859-1",
+176.     "latin-1": "ISO-8859-1",
+177.     "iso-8859-2": "ISO-8859-2",
+178.     "iso-8859-15": "ISO-8859-15",
+179.     "windows-1252": "windows-1252",
+180.     "shift_jis": "Shift_JIS",
+181.     "euc-jp": "EUC-JP",
+182.     "euc-kr": "EUC-KR",
+183.     "gb2312": "GB2312",
+184.     "gbk": "GBK",
+185.     "big5": "Big5",
+186.     "koi8-r": "KOI8-R",
+187. }
+188. 
+189. 
+190. def _normalize_charset(charset: str) -> str:
+191.     """Normalize a charset name to its IANA preferred form.
+192. 
+193.     Charsets in HTTP ``Content-Type`` headers should use the preferred
+194.     name from the IANA registry.  For example ``utf-8`` becomes
+195.     ``UTF-8``.  Unknown charsets are returned unchanged.
+196.     """
+197.     return _iana_charset_names.get(charset.lower(), charset)
+198. 
+199. 
+200. def get_content_type(mimetype: str, charset: str) -> str:
+201.     """Returns the full content type string with charset for a mimetype.
+202. 
+203.     If the mimetype represents text, the charset parameter will be
+204.     appended, otherwise the mimetype is returned unchanged.
+205. 
+206.     The charset name is normalised to its IANA preferred form so that
+207.     headers use consistent casing (e.g. ``UTF-8`` rather than ``utf-8``).
+208. 
+209.     :param mimetype: The mimetype to be used as content type.
+210.     :param charset: The charset to be appended for text mimetypes.
+211.     :return: The content type.
+212. 
+213.     .. versionchanged:: 0.15
+214.         Any type that ends with ``+xml`` gets a charset, not just those
+215.         that start with ``application/``. Known text types such as
+216.         ``application/javascript`` are also given charsets.
+217.     """
+218.     if (
+219.         mimetype.startswith("text/")
+220.         or mimetype in _charset_mimetypes
+221.         or mimetype.endswith("+xml")
+222.         or mimetype.endswith("+json")
+223.     ):
+224.         mimetype += f"; charset={_normalize_charset(charset)}"
+225. 
+226.     return mimetype
+227. 
+228. 
+229. def secure_filename(filename: str) -> str:
+230.     r"""Pass it a filename and it will return a secure version of it.  This
+231.     filename can then safely be stored on a regular file system and passed
+232.     to :func:`os.path.join`.  The filename returned is an ASCII only string
+233.     for maximum portability.
+234. 
+235.     On windows systems the function also makes sure that the file is not
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### 💬 Copilot
+
+Found it. The `_normalize_charset` function and `_iana_charset_names` dict were recently added, converting `utf-8` to `UTF-8`. This is causing the casing change. The fix is to remove the `_normalize_charset` normalization and use the charset as-is (lowercase).
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py.**
+
+/tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py
+
+```
+File /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo/src/werkzeug/utils.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### 💬 Copilot
+
+Now let's run the tests:
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### ✅ `bash`
+
+**Run tests to validate fix**
+
+$ docker exec bugbash-38d0898c bash -c "cd /repo && python3 -m pytest tests/middleware/test_shared_data.py::test_shared_data_middleware tests/test_debug.py::TestDebugHelpers::test_debug_help tests/test_exceptions.py::test_response_header_content_type_should_contain_charset tests/test_test.py::test_content_type tests/test_wrappers.py::TestSetCookie::test_httponly tests/test_wrappers.py::TestSetCookie::test_samesite tests/test_wrappers.py::TestSetCookie::test_secure tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly tests/test_wrappers.py::test_base_response tests/test_wrappers.py::test_common_response_descriptors -xvs 2>&1 | tail -30"
+
+<details>
+<summary>19 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: timeout-2.4.0, anyio-4.12.1
+collecting ... collected 10 items
+
+tests/middleware/test_shared_data.py::test_shared_data_middleware PASSED
+tests/test_debug.py::TestDebugHelpers::test_debug_help PASSED
+tests/test_exceptions.py::test_response_header_content_type_should_contain_charset PASSED
+tests/test_test.py::test_content_type PASSED
+tests/test_wrappers.py::TestSetCookie::test_httponly PASSED
+tests/test_wrappers.py::TestSetCookie::test_samesite PASSED
+tests/test_wrappers.py::TestSetCookie::test_secure PASSED
+tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly PASSED
+tests/test_wrappers.py::test_base_response PASSED
+tests/test_wrappers.py::test_common_response_descriptors PASSED
+
+============================== 10 passed in 0.57s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### 💬 Copilot
+
+All 10 tests pass. Here's the final patch:
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__charset-normalization__data-handling__1ef7a850_claude-sonnet-4.6_17jme00t/repo && git diff
+
+<details>
+<summary>62 lines</summary>
+
+```diff
+diff --git a/src/werkzeug/utils.py b/src/werkzeug/utils.py
+index f606ea3..5761449 100644
+--- a/src/werkzeug/utils.py
++++ b/src/werkzeug/utils.py
+@@ -160,52 +160,12 @@ _charset_mimetypes = {
+     "application/xml-external-parsed-entity",
+ }
+ 
+-# Mapping of lowercase charset aliases to IANA preferred names.
+-# https://www.iana.org/assignments/character-sets/character-sets.xhtml
+-_iana_charset_names: dict[str, str] = {
+-    "utf-8": "UTF-8",
+-    "utf-16": "UTF-16",
+-    "utf-16be": "UTF-16BE",
+-    "utf-16le": "UTF-16LE",
+-    "utf-32": "UTF-32",
+-    "utf-32be": "UTF-32BE",
+-    "utf-32le": "UTF-32LE",
+-    "ascii": "US-ASCII",
+-    "us-ascii": "US-ASCII",
+-    "iso-8859-1": "ISO-8859-1",
+-    "latin-1": "ISO-8859-1",
+-    "iso-8859-2": "ISO-8859-2",
+-    "iso-8859-15": "ISO-8859-15",
+-    "windows-1252": "windows-1252",
+-    "shift_jis": "Shift_JIS",
+-    "euc-jp": "EUC-JP",
+-    "euc-kr": "EUC-KR",
+-    "gb2312": "GB2312",
+-    "gbk": "GBK",
+-    "big5": "Big5",
+-    "koi8-r": "KOI8-R",
+-}
+-
+-
+-def _normalize_charset(charset: str) -> str:
+-    """Normalize a charset name to its IANA preferred form.
+-
+-    Charsets in HTTP ``Content-Type`` headers should use the preferred
+-    name from the IANA registry.  For example ``utf-8`` becomes
+-    ``UTF-8``.  Unknown charsets are returned unchanged.
+-    """
+-    return _iana_charset_names.get(charset.lower(), charset)
+-
+-
+ def get_content_type(mimetype: str, charset: str) -> str:
+     """Returns the full content type string with charset for a mimetype.
+ 
+     If the mimetype represents text, the charset parameter will be
+     appended, otherwise the mimetype is returned unchanged.
+ 
+-    The charset name is normalised to its IANA preferred form so that
+-    headers use consistent casing (e.g. ``UTF-8`` rather than ``utf-8``).
+-
+     :param mimetype: The mimetype to be used as content type.
+     :param charset: The charset to be appended for text mimetypes.
+     :return: The content type.
+@@ -221,7 +181,7 @@ def get_content_type(mimetype: str, charset: str) -> str:
+         or mimetype.endswith("+xml")
+         or mimetype.endswith("+json")
+     ):
+-        mimetype += f"; charset={_normalize_charset(charset)}"
++        mimetype += f"; charset={charset}"
+ 
+     return mimetype
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### 💬 Copilot
+
+**Root cause**: A recently added `_normalize_charset` function and `_iana_charset_names` lookup table were converting charset names to IANA preferred uppercase forms (e.g., `utf-8` → `UTF-8`). This was called in `get_content_type()`, causing all Content-Type headers to use uppercase charsets.
+
+**Fix**: Removed the `_iana_charset_names` dict, `_normalize_charset` function, and the normalization call — charsets are now passed through as-is, restoring the original lowercase `utf-8` behavior.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
