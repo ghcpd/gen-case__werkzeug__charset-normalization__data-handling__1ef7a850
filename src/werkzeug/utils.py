@@ -203,8 +203,7 @@ def get_content_type(mimetype: str, charset: str) -> str:
     If the mimetype represents text, the charset parameter will be
     appended, otherwise the mimetype is returned unchanged.
 
-    The charset name is normalised to its IANA preferred form so that
-    headers use consistent casing (e.g. ``UTF-8`` rather than ``utf-8``).
+    The charset is appended as given without case normalization.
 
     :param mimetype: The mimetype to be used as content type.
     :param charset: The charset to be appended for text mimetypes.
@@ -221,7 +220,7 @@ def get_content_type(mimetype: str, charset: str) -> str:
         or mimetype.endswith("+xml")
         or mimetype.endswith("+json")
     ):
-        mimetype += f"; charset={_normalize_charset(charset)}"
+        mimetype += f"; charset={charset}"
 
     return mimetype
 
